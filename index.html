@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineer Roadmap — The Complete Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f1a;
+    --bg3: #141428;
+    --card: #12121f;
+    --card2: #1a1a2e;
+    --border: #1e1e3a;
+    --border2: #2a2a4a;
+    --accent1: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --accent5: #f43f5e;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow1: rgba(0,229,255,0.15);
+    --glow2: rgba(124,58,237,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,229,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(124,58,237,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 40% at 50% 100%, rgba(245,158,11,0.05) 0%, transparent 50%);
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 span.accent { color: var(--accent1); }
+  h1 span.accent2 { color: var(--accent2); }
+
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--text2);
+    max-width: 600px;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .meta-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text3);
+    text-align: center;
+  }
+
+  .meta-item strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent3);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.15em;
+    animation: bounce 2s infinite;
+    z-index: 1;
+  }
+
+  /* ─── TOC ─── */
+  .toc-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc-wrapper::-webkit-scrollbar { display: none; }
+
+  .toc-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--text3);
+    text-decoration: none;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .toc-item:hover {
+    color: var(--accent1);
+    border-color: rgba(0,229,255,0.3);
+    background: rgba(0,229,255,0.05);
+  }
+
+  /* ─── LAYOUT ─── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 8rem;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    margin-top: 6rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: var(--accent1);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent1);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent1);
+    margin: 2rem 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p {
+    color: var(--text2);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--border2);
+    transform: translateY(-1px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ─── TOPIC PILLS ─── */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.75rem 0;
+  }
+
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .pill-cyan { background: rgba(0,229,255,0.1); color: var(--accent1); border: 1px solid rgba(0,229,255,0.2); }
+  .pill-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .pill-amber { background: rgba(245,158,11,0.1); color: var(--accent3); border: 1px solid rgba(245,158,11,0.2); }
+  .pill-green { background: rgba(16,185,129,0.1); color: var(--accent4); border: 1px solid rgba(16,185,129,0.2); }
+  .pill-rose { background: rgba(244,63,94,0.1); color: var(--accent5); border: 1px solid rgba(244,63,94,0.2); }
+
+  /* ─── UL LISTS ─── */
+  ul.styled {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.styled li {
+    font-size: 0.9rem;
+    color: var(--text2);
+    padding: 0.3rem 0 0.3rem 1.5rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  ul.styled li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent1);
+    font-size: 0.7rem;
+    top: 0.45rem;
+  }
+
+  ul.styled.tight li { padding: 0.15rem 0 0.15rem 1.5rem; }
+
+  /* ─── LEVEL BADGES ─── */
+  .level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .level-beginner { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+  .level-intermediate { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .level-advanced { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+  .level-expert { background: rgba(124,58,237,0.15); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.3); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent1), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.4rem;
+    width: 8px;
+    height: 8px;
+    background: var(--accent1);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent1);
+  }
+
+  .timeline-month {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent1);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ─── TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 1.5rem 0;
+  }
+
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent1);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border2);
+    text-align: left;
+    background: var(--bg3);
+  }
+
+  td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ─── CODE STYLE ─── */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    background: rgba(0,229,255,0.07);
+    color: var(--accent1);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    border: 1px solid rgba(0,229,255,0.15);
+  }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-left: 3px solid var(--accent1);
+    padding: 1rem 1.25rem;
+    background: rgba(0,229,255,0.04);
+    border-radius: 0 4px 4px 0;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text2);
+    font-style: italic;
+  }
+
+  .callout.amber { border-left-color: var(--accent3); background: rgba(245,158,11,0.04); }
+  .callout.purple { border-left-color: var(--accent2); background: rgba(124,58,237,0.04); }
+
+  /* ─── RESOURCE CARD ─── */
+  .resource-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+  }
+
+  .resource-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .resource-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+  }
+
+  /* ─── SPECIALIZATION CARD ─── */
+  .spec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spec-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.08), transparent 70%);
+    transform: translate(20px, -20px);
+  }
+
+  .spec-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 3rem 0;
+  }
+
+  /* ─── ANIM ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    background: var(--bg2);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .toc-wrapper { display: none; }
+    main { padding: 0 1rem 4rem; }
+    .card-grid, .card-grid-2 { grid-template-columns: 1fr; }
+    table { font-size: 0.75rem; }
+    td, th { padding: 0.5rem; }
+  }
+
+  /* ─── ACCENT BARS ─── */
+  .accent-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin: 0.5rem 0 1rem;
+    width: 40px;
+  }
+
+  .bar-cyan { background: var(--accent1); box-shadow: 0 0 8px var(--accent1); }
+  .bar-purple { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+  .bar-amber { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); }
+  .bar-green { background: var(--accent4); box-shadow: 0 0 8px var(--accent4); }
+  .bar-rose { background: var(--accent5); box-shadow: 0 0 8px var(--accent5); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header>
+  <div class="grid-bg"></div>
+  <div class="hero-badge">// Senior AI Engineer Playbook v2.0</div>
+  <h1>
+    The Complete<br>
+    <span class="accent">AI Engineer</span><br>
+    <span class="accent2">Roadmap</span>
+  </h1>
+  <p class="hero-sub">From zero to staff-level AI engineer — theory, practice, production, and beyond.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><strong>15</strong> Core Sections</div>
+    <div class="meta-item"><strong>100+</strong> Topics Covered</div>
+    <div class="meta-item"><strong>24-Mo</strong> Learning Path</div>
+    <div class="meta-item"><strong>∞</strong> Real Projects</div>
+  </div>
+  <div class="scroll-hint">↓ SCROLL TO BEGIN ↓</div>
+</header>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav class="toc-wrapper">
+  <a href="#foundations" class="toc-item">01 · Foundations</a>
+  <a href="#cs" class="toc-item">02 · CS Fundamentals</a>
+  <a href="#ml-core" class="toc-item">03 · ML Core</a>
+  <a href="#deep-learning" class="toc-item">04 · Deep Learning</a>
+  <a href="#llm-genai" class="toc-item">05 · LLMs & GenAI</a>
+  <a href="#ai-engineering" class="toc-item">06 · AI Engineering</a>
+  <a href="#infrastructure" class="toc-item">07 · Infrastructure</a>
+  <a href="#specializations" class="toc-item">08 · Specializations</a>
+  <a href="#tools" class="toc-item">09 · Tools</a>
+  <a href="#projects" class="toc-item">10 · Projects</a>
+  <a href="#system-design" class="toc-item">11 · System Design</a>
+  <a href="#industry" class="toc-item">12 · Industry Levels</a>
+  <a href="#timeline" class="toc-item">13 · Timeline</a>
+  <a href="#resources" class="toc-item">14 · Resources</a>
+  <a href="#future" class="toc-item">15 · Future</a>
+</nav>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<main>
+
+<!-- ─── SECTION 1 ─── -->
+<section id="foundations">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Foundation Layer — Core Knowledge</h2>
+  </div>
+
+  <div class="callout">
+    Before writing a single line of ML code, you need a solid mathematical and engineering foundation. These aren't optional prerequisites — they're what separates engineers who understand <em>why</em> models work from those who only know <em>how</em> to call an API.
+  </div>
+
+  <h3>Mathematics for AI</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Linear Algebra</h4>
+      <div class="accent-bar bar-cyan"></div>
+      <ul class="styled tight">
+        <li>Vectors, matrices, and tensors as data representations</li>
+        <li>Matrix multiplication — the backbone of neural nets</li>
+        <li>Eigenvalues & eigenvectors (PCA, dimensionality reduction)</li>
+        <li>SVD — matrix factorization for recommendations, NLP</li>
+        <li>Dot products, norms, orthogonality</li>
+        <li>Linear transformations and their geometric intuition</li>
+        <li><strong>Key Resources:</strong> Gilbert Strang's MIT OCW, 3Blue1Brown's "Essence of Linear Algebra"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Probability & Statistics</h4>
+      <div class="accent-bar bar-purple"></div>
+      <ul class="styled tight">
+        <li>Probability distributions (Gaussian, Bernoulli, Categorical, Poisson)</li>
+        <li>Conditional probability and Bayes' theorem</li>
+        <li>Maximum Likelihood Estimation (MLE) and MAP</li>
+        <li>Expectation, variance, covariance</li>
+        <li>Hypothesis testing, p-values, confidence intervals</li>
+        <li>Markov chains and stochastic processes</li>
+        <li>Information theory: entropy, KL divergence, mutual information</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Calculus & Optimization</h4>
+      <div class="accent-bar bar-amber"></div>
+      <ul class="styled tight">
+        <li>Derivatives and partial derivatives (gradient computation)</li>
+        <li>Chain rule — the mathematical basis of backpropagation</li>
+        <li>Gradient descent and variants (SGD, Adam, RMSprop)</li>
+        <li>Convexity, local vs. global minima</li>
+        <li>Jacobians and Hessians</li>
+        <li>Lagrange multipliers (constrained optimization)</li>
+        <li>Learning rate schedules and loss landscapes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Discrete Math & Algorithms</h4>
+      <div class="accent-bar bar-green"></div>
+      <ul class="styled tight">
+        <li>Graph theory (used in GNNs, knowledge graphs)</li>
+        <li>Set theory and logic</li>
+        <li>Combinatorics (used in sampling, beam search)</li>
+        <li>Big-O notation for understanding model complexity</li>
+        <li>Dynamic programming patterns</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Python Ecosystem for AI</h3>
+  <div class="card">
+    <p>Python is the lingua franca of AI. Master it deeply, not superficially.</p>
+    <div class="card-grid-2">
+      <div>
+        <h4>Core Python</h4>
+        <ul class="styled tight">
+          <li>Data structures: lists, dicts, sets, tuples</li>
+          <li>Comprehensions, generators, itertools</li>
+          <li>Decorators and context managers</li>
+          <li>OOP: classes, inheritance, dunder methods</li>
+          <li>Type hints and mypy</li>
+          <li>Async/await, asyncio</li>
+          <li>Memory management and profiling</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Scientific Stack</h4>
+        <ul class="styled tight">
+          <li><code>NumPy</code> — vectorized operations, broadcasting</li>
+          <li><code>Pandas</code> — data manipulation, groupby, merge</li>
+          <li><code>Matplotlib / Seaborn</code> — data visualization</li>
+          <li><code>SciPy</code> — scientific computing, stats</li>
+          <li><code>Jupyter</code> — interactive development</li>
+          <li><code>Polars</code> — fast DataFrames (modern alternative)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Data Handling & Preprocessing</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Tabular Data</h4>
+      <ul class="styled tight">
+        <li>Missing value strategies: imputation, dropping, flagging</li>
+        <li>Categorical encoding: one-hot, ordinal, target encoding</li>
+        <li>Numerical scaling: MinMax, StandardScaler, RobustScaler</li>
+        <li>Outlier detection and treatment</li>
+        <li>Data leakage prevention</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Text Data</h4>
+      <ul class="styled tight">
+        <li>Tokenization: word, subword (BPE), character</li>
+        <li>Cleaning: lowercasing, stopwords, stemming/lemmatization</li>
+        <li>TF-IDF, bag-of-words representations</li>
+        <li>Handling Unicode, multilingual text</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Image & Audio Data</h4>
+      <ul class="styled tight">
+        <li>Normalization, resizing, channel reordering</li>
+        <li>Data augmentation (flips, crops, rotations, noise)</li>
+        <li>Spectrogram extraction for audio (Mel, MFCC)</li>
+        <li>PIL/OpenCV, torchaudio, librosa</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Dataset Management</h4>
+      <ul class="styled tight">
+        <li>Train/val/test splits — stratification</li>
+        <li>Cross-validation strategies</li>
+        <li>Class imbalance: SMOTE, class weights, oversampling</li>
+        <li>Versioning datasets with DVC or Hugging Face Datasets</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Software Engineering Fundamentals</h3>
+  <div class="card">
+    <p>AI engineers are software engineers first. Never skip these.</p>
+    <div class="pill-group">
+      <span class="pill pill-cyan">Git & version control</span>
+      <span class="pill pill-cyan">Testing (pytest, mocking)</span>
+      <span class="pill pill-cyan">Clean code principles</span>
+      <span class="pill pill-cyan">SOLID principles</span>
+      <span class="pill pill-cyan">Design patterns</span>
+      <span class="pill pill-purple">Docker & containers</span>
+      <span class="pill pill-purple">Linux/Bash scripting</span>
+      <span class="pill pill-purple">Virtual environments</span>
+      <span class="pill pill-amber">Code review practices</span>
+      <span class="pill pill-amber">Documentation</span>
+      <span class="pill pill-amber">Debugging techniques</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 2 ─── -->
+<section id="cs">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Computer Science Foundations</h2>
+  </div>
+
+  <div class="callout">
+    Most AI engineers underinvest in CS fundamentals, and it shows at senior levels. Strong CS makes you 10× faster at building and debugging real systems.
+  </div>
+
+  <h3>Data Structures & Algorithms</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Core DS</h4>
+      <ul class="styled tight">
+        <li>Arrays, linked lists, stacks, queues</li>
+        <li>Hash maps and hash functions</li>
+        <li>Trees (binary, BST, heaps, tries)</li>
+        <li>Graphs (adjacency list/matrix)</li>
+        <li>Balanced BSTs (AVL, Red-Black)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Core Algorithms</h4>
+      <ul class="styled tight">
+        <li>Sorting: quicksort, mergesort, heapsort</li>
+        <li>Graph traversal: BFS, DFS, Dijkstra, A*</li>
+        <li>Dynamic programming and memoization</li>
+        <li>Binary search and two-pointer</li>
+        <li>Greedy algorithms</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>AI-Specific Patterns</h4>
+      <ul class="styled tight">
+        <li>Approximate nearest neighbor search (HNSW, IVF)</li>
+        <li>KD-Trees and Ball Trees</li>
+        <li>Beam search (used in text generation)</li>
+        <li>Priority queues for scheduling inference tasks</li>
+        <li>Trie structures for tokenization</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>System Design for AI</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Backend Architecture</h4>
+      <ul class="styled tight">
+        <li>REST APIs, gRPC, WebSockets</li>
+        <li>Microservices vs. monoliths for ML systems</li>
+        <li>Message queues: Kafka, RabbitMQ, SQS</li>
+        <li>Caching layers: Redis for embedding/response caching</li>
+        <li>Load balancing for inference servers</li>
+        <li>Rate limiting and backpressure</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Databases for AI Systems</h4>
+      <ul class="styled tight">
+        <li>PostgreSQL — metadata, user data, job queues</li>
+        <li>MongoDB — unstructured data, document storage</li>
+        <li>Redis — caching, session management, pub/sub</li>
+        <li>ClickHouse — analytics, log storage</li>
+        <li>Vector DBs (Pinecone, Weaviate, Qdrant) — embeddings</li>
+        <li>Object storage (S3, GCS) — model artifacts, datasets</li>
+        <li>Feature stores (Feast, Tecton) — ML features</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Distributed Systems</h4>
+      <ul class="styled tight">
+        <li>CAP theorem and consistency tradeoffs</li>
+        <li>Horizontal vs. vertical scaling</li>
+        <li>Data partitioning and sharding</li>
+        <li>Event-driven architectures</li>
+        <li>Circuit breakers and fallback strategies</li>
+        <li>Idempotency in ML pipelines</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 3 ─── -->
+<section id="ml-core">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Machine Learning Core</h2>
+  </div>
+
+  <div class="callout amber">
+    Classical ML remains essential even in the era of LLMs. Many production AI systems use XGBoost for structured data, isolation forests for anomaly detection, or KMeans for segmentation. Don't skip this chapter.
+  </div>
+
+  <h3>Supervised Learning</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Regression</h4>
+      <ul class="styled tight">
+        <li>Linear and polynomial regression</li>
+        <li>Ridge (L2), Lasso (L1), ElasticNet regularization</li>
+        <li>Understanding bias-variance tradeoff</li>
+        <li>Evaluation: MAE, MSE, RMSE, R²</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Classification</h4>
+      <ul class="styled tight">
+        <li>Logistic regression and decision boundaries</li>
+        <li>Decision trees and random forests</li>
+        <li>Support vector machines (SVM, kernel trick)</li>
+        <li>Naive Bayes and KNN</li>
+        <li>Gradient boosting: XGBoost, LightGBM, CatBoost</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Model Evaluation</h4>
+      <ul class="styled tight">
+        <li>Confusion matrix, precision, recall, F1</li>
+        <li>ROC-AUC and PR curves</li>
+        <li>Cross-validation: k-fold, stratified, time-series</li>
+        <li>Calibration curves for probability outputs</li>
+        <li>Hyperparameter tuning: Grid, Random, Bayesian (Optuna)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Unsupervised Learning</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Clustering</h4>
+      <ul class="styled tight">
+        <li>KMeans, DBSCAN, hierarchical clustering</li>
+        <li>Gaussian Mixture Models (GMMs)</li>
+        <li>Silhouette score, elbow method</li>
+        <li>Applications: user segmentation, anomaly detection</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Dimensionality Reduction</h4>
+      <ul class="styled tight">
+        <li>PCA and kernel PCA</li>
+        <li>t-SNE and UMAP for visualization</li>
+        <li>Autoencoders (neural dim. reduction)</li>
+        <li>Manifold learning (Isomap, LLE)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Feature Engineering</h4>
+      <ul class="styled tight">
+        <li>Feature creation: interactions, polynomials, bins</li>
+        <li>Feature selection: mutual information, RFECV</li>
+        <li>Feature importance: SHAP, permutation importance</li>
+        <li>Pipeline design with sklearn Pipelines</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 4 ─── -->
+<section id="deep-learning">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Deep Learning</h2>
+  </div>
+
+  <h3>Neural Network Fundamentals</h3>
+  <div class="card">
+    <div class="card-grid-2">
+      <div>
+        <h4>Architecture Basics</h4>
+        <ul class="styled tight">
+          <li>Perceptrons and multi-layer perceptrons (MLPs)</li>
+          <li>Activation functions: ReLU, GELU, SiLU, Sigmoid, Softmax</li>
+          <li>Weight initialization: Xavier, Kaiming, orthogonal</li>
+          <li>Batch normalization, layer normalization, group norm</li>
+          <li>Dropout for regularization</li>
+          <li>Skip connections and residual learning</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Training Deep Networks</h4>
+        <ul class="styled tight">
+          <li>Forward pass and loss computation</li>
+          <li>Backpropagation through time (BPTT)</li>
+          <li>Gradient clipping, exploding/vanishing gradients</li>
+          <li>Mixed precision training (fp16/bf16)</li>
+          <li>Learning rate warmup and cosine annealing</li>
+          <li>Gradient accumulation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Convolutional Neural Networks (CNNs)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Core Concepts</h4>
+      <ul class="styled tight">
+        <li>Convolution operations, filters, feature maps</li>
+        <li>Stride, padding, dilation</li>
+        <li>Pooling: max, average, global average</li>
+        <li>Receptive field and depth vs. width</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Landmark Architectures</h4>
+      <ul class="styled tight">
+        <li>AlexNet → VGG → ResNet → EfficientNet</li>
+        <li>MobileNet (efficient CNNs for edge)</li>
+        <li>U-Net (semantic segmentation)</li>
+        <li>YOLO family (real-time object detection)</li>
+        <li>Vision Transformers (ViT)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Recurrent Networks & Sequence Models</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>RNNs & LSTMs</h4>
+      <ul class="styled tight">
+        <li>Vanilla RNN and its limitations</li>
+        <li>LSTM: gates, cell state, hidden state</li>
+        <li>GRU: simplified gating mechanism</li>
+        <li>Bidirectional RNNs</li>
+        <li>Sequence-to-sequence architectures</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Attention Mechanisms</h4>
+      <ul class="styled tight">
+        <li>Bahdanau attention (additive attention)</li>
+        <li>Luong attention (multiplicative/dot-product)</li>
+        <li>Self-attention — the key to Transformers</li>
+        <li>Multi-head attention</li>
+        <li>Cross-attention in encoder-decoder models</li>
+        <li>Flash Attention (efficient attention computation)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The Transformer Architecture</h3>
+  <div class="card">
+    <div class="callout purple" style="margin: 0 0 1rem;">The Transformer is the most important architecture in modern AI. Master every component deeply.</div>
+    <div class="card-grid-2">
+      <div>
+        <h4>Encoder Stack</h4>
+        <ul class="styled tight">
+          <li>Tokenization and embedding lookup</li>
+          <li>Positional encodings (sinusoidal, learned, RoPE, ALiBi)</li>
+          <li>Multi-head self-attention layer</li>
+          <li>Feed-forward network (FFN)</li>
+          <li>Layer normalization (pre vs. post)</li>
+          <li>Residual connections</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Decoder & Full Models</h4>
+        <ul class="styled tight">
+          <li>Causal/masked self-attention</li>
+          <li>Cross-attention to encoder outputs</li>
+          <li>Language modeling head (projection to vocab)</li>
+          <li>Encoder-only (BERT), decoder-only (GPT), encoder-decoder (T5)</li>
+          <li>KV cache for fast inference</li>
+          <li>Grouped query attention (GQA)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 5 ─── -->
+<section id="llm-genai">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>LLMs & Generative AI</h2>
+  </div>
+
+  <div class="callout">
+    This is the most actively evolving area in AI. What was cutting-edge 6 months ago is now commodity. Focus on first principles so you can adapt quickly.
+  </div>
+
+  <h3>LLM Architecture & Internals</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Pre-training</h4>
+      <ul class="styled tight">
+        <li>Next-token prediction objective (causal LM)</li>
+        <li>Masked language modeling (BERT-style)</li>
+        <li>Scaling laws — Chinchilla, emergent abilities</li>
+        <li>Data curation at scale (Common Crawl, filtering)</li>
+        <li>Tokenization: BPE, WordPiece, SentencePiece, tiktoken</li>
+        <li>Mixture of Experts (MoE) architecture</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Alignment & Fine-tuning</h4>
+      <ul class="styled tight">
+        <li>Supervised fine-tuning (SFT)</li>
+        <li>RLHF — reward models, PPO</li>
+        <li>DPO (Direct Preference Optimization)</li>
+        <li>Constitutional AI (CAI)</li>
+        <li>PEFT: LoRA, QLoRA, Prefix Tuning, Adapters</li>
+        <li>Full fine-tuning vs. parameter-efficient fine-tuning</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Inference Optimization</h4>
+      <ul class="styled tight">
+        <li>Quantization: INT8, INT4, GPTQ, AWQ, GGUF</li>
+        <li>KV cache management and paged attention (vLLM)</li>
+        <li>Speculative decoding</li>
+        <li>Continuous batching</li>
+        <li>Tensor parallelism, pipeline parallelism</li>
+        <li>ONNX export and TensorRT</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Embeddings & Vector Search</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Embedding Models</h4>
+      <ul class="styled tight">
+        <li>Word2Vec, GloVe (classical)</li>
+        <li>Sentence embeddings: SBERT, BGE, E5, OpenAI text-embedding-3</li>
+        <li>Multi-modal embeddings: CLIP, ImageBind</li>
+        <li>Matryoshka representation learning (MRL)</li>
+        <li>Late interaction models: ColBERT</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vector Databases</h4>
+      <ul class="styled tight">
+        <li>Similarity metrics: cosine, dot product, Euclidean</li>
+        <li>Indexing: HNSW, IVF, PQ (product quantization)</li>
+        <li>Pinecone — managed, serverless vector search</li>
+        <li>Weaviate — graph + vector hybrid</li>
+        <li>Qdrant — Rust-based, payload filtering</li>
+        <li>Chroma — local dev, open source</li>
+        <li>pgvector — Postgres extension</li>
+        <li>Milvus — enterprise-grade, cloud-native</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>RAG — Retrieval Augmented Generation</h3>
+  <div class="card">
+    <div class="card-grid-2">
+      <div>
+        <h4>Core RAG Pipeline</h4>
+        <ul class="styled tight">
+          <li>Document loading and parsing (PDFs, HTML, CSVs)</li>
+          <li>Chunking strategies: fixed, semantic, hierarchical</li>
+          <li>Embedding generation and upsert to vector DB</li>
+          <li>Query embedding and nearest neighbor search</li>
+          <li>Context window assembly and reranking</li>
+          <li>LLM synthesis with retrieved context</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Advanced RAG</h4>
+        <ul class="styled tight">
+          <li>Hybrid search (BM25 + vector, reciprocal rank fusion)</li>
+          <li>Reranking with cross-encoders (Cohere Rerank, BGE Reranker)</li>
+          <li>HyDE (Hypothetical Document Embeddings)</li>
+          <li>RAG fusion with multi-query generation</li>
+          <li>Agentic RAG with query planning</li>
+          <li>Contextual retrieval (Anthropic approach)</li>
+          <li>GraphRAG (Microsoft approach)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Prompt Engineering</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Core Techniques</h4>
+      <ul class="styled tight">
+        <li>System prompts and persona design</li>
+        <li>Zero-shot, one-shot, few-shot prompting</li>
+        <li>Chain-of-Thought (CoT) prompting</li>
+        <li>Tree-of-Thought (ToT)</li>
+        <li>ReAct (Reasoning + Acting)</li>
+        <li>Structured output prompting (JSON mode)</li>
+        <li>Role-playing and persona framing</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Advanced Prompt Design</h4>
+      <ul class="styled tight">
+        <li>Prompt chaining and decomposition</li>
+        <li>Self-consistency sampling</li>
+        <li>Constitutional prompting</li>
+        <li>Prompt injection defense</li>
+        <li>Automated prompt optimization (DSPy)</li>
+        <li>Meta-prompting</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>AI Agents & Multi-Agent Systems</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Agent Fundamentals</h4>
+      <ul class="styled tight">
+        <li>Agent loop: observe → plan → act → observe</li>
+        <li>Tool use and function calling</li>
+        <li>Memory types: in-context, external, semantic, episodic</li>
+        <li>Planning approaches: ReAct, Plan-and-Execute, BabyAGI-style</li>
+        <li>LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Multi-Agent Architectures</h4>
+      <ul class="styled tight">
+        <li>Orchestrator and worker agent patterns</li>
+        <li>Shared vs. isolated memory</li>
+        <li>Debate and reflection architectures</li>
+        <li>Critic agent patterns</li>
+        <li>Async and parallel agent execution</li>
+        <li>Human-in-the-loop (HITL) checkpoints</li>
+        <li>Agent evaluation with LLM-as-judge</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>AI Workflows & Pipelines</h4>
+      <ul class="styled tight">
+        <li>DAG-based LLM workflows (LangGraph, Prefect AI)</li>
+        <li>Conditional branching and routing</li>
+        <li>Parallel sub-tasks and fan-out patterns</li>
+        <li>Error handling and fallback strategies</li>
+        <li>Workflow observability: traces, spans, LLM calls</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 6 ─── -->
+<section id="ai-engineering">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>AI Engineering — Production AI</h2>
+  </div>
+
+  <div class="callout amber">
+    Getting a model to 90% accuracy in a notebook is a weekend project. Getting it to 99% reliability in production at scale is a career. This section is where AI engineers are truly tested.
+  </div>
+
+  <h3>ML Pipelines & Data Pipelines</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Data Pipelines</h4>
+      <ul class="styled tight">
+        <li>ETL vs. ELT architectures</li>
+        <li>Batch vs. streaming pipelines</li>
+        <li>Airflow, Prefect, Dagster for orchestration</li>
+        <li>dbt for data transformation</li>
+        <li>Data contracts and schema validation (Great Expectations)</li>
+        <li>Idempotent pipeline design</li>
+        <li>Data lineage tracking</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>ML Pipelines</h4>
+      <ul class="styled tight">
+        <li>Feature extraction and transformation</li>
+        <li>Training pipeline automation</li>
+        <li>Model evaluation gates</li>
+        <li>Model packaging (Docker, conda environments)</li>
+        <li>Kubeflow Pipelines, Metaflow, ZenML</li>
+        <li>Pipeline reproducibility and determinism</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Experiment Tracking & Model Registry</h3>
+  <div class="card">
+    <div class="card-grid-2">
+      <div>
+        <h4>Experiment Tracking</h4>
+        <ul class="styled tight">
+          <li>MLflow — runs, metrics, artifacts, models</li>
+          <li>Weights & Biases (W&B) — rich visualizations, sweeps</li>
+          <li>Neptune.ai — team collaboration</li>
+          <li>Comet ML</li>
+          <li>Logging: hyperparams, metrics per step, system metrics</li>
+          <li>Hyperparameter sweeps (W&B Sweeps, Optuna, Ax)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Model Registry</h4>
+        <ul class="styled tight">
+          <li>Model versioning and semantic versioning</li>
+          <li>Stage transitions: staging → production → archived</li>
+          <li>Model metadata: training data, code commit, metrics</li>
+          <li>MLflow Model Registry, W&B Registry, HF Hub</li>
+          <li>Model lineage and reproducibility</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Model Serving & Inference</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Serving Frameworks</h4>
+      <ul class="styled tight">
+        <li>FastAPI — async, OpenAPI, production-ready REST</li>
+        <li>TorchServe — PyTorch model serving</li>
+        <li>Triton Inference Server — NVIDIA, multi-framework</li>
+        <li>BentoML — unified serving + packaging</li>
+        <li>vLLM — high-throughput LLM serving</li>
+        <li>Ollama — local LLM serving</li>
+        <li>TGI (Text Generation Inference) — HuggingFace</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Deployment Patterns</h4>
+      <ul class="styled tight">
+        <li>Blue-green deployments</li>
+        <li>Canary releases for models</li>
+        <li>Shadow mode testing</li>
+        <li>A/B testing model versions</li>
+        <li>Multi-armed bandit for model selection</li>
+        <li>Rollback strategies</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Inference Optimization</h4>
+      <ul class="styled tight">
+        <li>Batching requests (static and dynamic)</li>
+        <li>Model quantization for serving</li>
+        <li>TensorRT compilation</li>
+        <li>ONNX Runtime</li>
+        <li>Edge serving (TFLite, CoreML, GGUF)</li>
+        <li>Caching model outputs (semantic cache)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Monitoring AI Systems</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Model Monitoring</h4>
+      <ul class="styled tight">
+        <li>Data drift detection (KS test, PSI)</li>
+        <li>Concept drift — when the world changes</li>
+        <li>Prediction drift monitoring</li>
+        <li>Performance degradation alerts</li>
+        <li>Evidently AI, Arize, WhyLabs, NannyML</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>LLM-Specific Monitoring</h4>
+      <ul class="styled tight">
+        <li>Latency: TTFT, TBT, E2E latency</li>
+        <li>Token usage and cost tracking</li>
+        <li>Hallucination detection</li>
+        <li>Guardrails evaluation (safety, relevance)</li>
+        <li>LangSmith, LangFuse, Helicone, Datadog LLM Obs.</li>
+        <li>Evals pipelines with automated test suites</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>MLOps & CI/CD for ML</h4>
+      <ul class="styled tight">
+        <li>Continuous training (CT) pipelines</li>
+        <li>Automated model evaluation gates</li>
+        <li>GitHub Actions for ML workflows</li>
+        <li>Automated testing: unit tests for transforms, integration tests for pipelines</li>
+        <li>Model cards and documentation automation</li>
+        <li>Data versioning with DVC or LakeFS</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Feature Stores</h3>
+  <div class="card">
+    <ul class="styled">
+      <li><strong>Purpose:</strong> Centralized repository for features — avoids training/serving skew by ensuring the same feature computation is used at training and inference time.</li>
+      <li><strong>Feast</strong> — open-source, Redis/DynamoDB online store, file/BigQuery offline</li>
+      <li><strong>Tecton</strong> — enterprise feature platform, real-time streaming features</li>
+      <li><strong>Hopsworks</strong> — end-to-end MLOps + feature store</li>
+      <li><strong>Key Concepts:</strong> online vs. offline store, point-in-time correct joins, feature serving SLAs</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 7 ─── -->
+<section id="infrastructure">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>AI Infrastructure</h2>
+  </div>
+
+  <h3>GPUs & Accelerators</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>GPU Architecture</h4>
+      <ul class="styled tight">
+        <li>SIMT execution model vs. CPU</li>
+        <li>CUDA cores, Tensor Cores, SMs</li>
+        <li>GPU memory: HBM, bandwidth bottlenecks</li>
+        <li>NVIDIA GPU generations: V100 → A100 → H100 → H200</li>
+        <li>AMD ROCm and MI300X</li>
+        <li>Google TPUs and the XLA compiler</li>
+        <li>Apple Silicon MPS backend</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>CUDA Programming Basics</h4>
+      <ul class="styled tight">
+        <li>Kernels, blocks, threads, grids</li>
+        <li>Shared memory and memory coalescing</li>
+        <li>PyTorch CUDA tensors and device management</li>
+        <li>torch.compile() and TorchInductor</li>
+        <li>Triton (OpenAI) — Python-like GPU kernels</li>
+        <li>CUDA streams and async execution</li>
+        <li>Profiling: Nsight Systems, PyTorch Profiler</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Distributed Training</h3>
+  <div class="card">
+    <div class="card-grid-2">
+      <div>
+        <h4>Parallelism Strategies</h4>
+        <ul class="styled tight">
+          <li>Data parallelism (DDP) — duplicate model, shard data</li>
+          <li>Model parallelism — shard model layers across GPUs</li>
+          <li>Tensor parallelism — shard individual weight matrices</li>
+          <li>Pipeline parallelism — micro-batching across stages</li>
+          <li>3D parallelism (Megatron-LM approach)</li>
+          <li>ZeRO optimizer (DeepSpeed) — shard optimizer states</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Training Infrastructure</h4>
+        <ul class="styled tight">
+          <li>NCCL for GPU collective communications</li>
+          <li>InfiniBand and NVLink interconnects</li>
+          <li>Checkpoint sharding and resumption</li>
+          <li>Gradient compression and gradient checkpointing</li>
+          <li>DeepSpeed, FSDP (PyTorch), Megatron-LM</li>
+          <li>Slurm for HPC clusters</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Kubernetes, Ray, and Spark</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Kubernetes for ML</h4>
+      <ul class="styled tight">
+        <li>Pod scheduling for GPU workloads</li>
+        <li>Resource limits, requests, and LimitRanges</li>
+        <li>Persistent volumes for datasets and checkpoints</li>
+        <li>Helm charts for ML deployments</li>
+        <li>KubeFlow and Kubeflow Pipelines</li>
+        <li>NVIDIA device plugin for GPU scheduling</li>
+        <li>Horizontal Pod Autoscaler for inference</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Ray</h4>
+      <ul class="styled tight">
+        <li>Ray Core: remote functions, actors</li>
+        <li>Ray Train: distributed ML training</li>
+        <li>Ray Tune: distributed hyperparameter search</li>
+        <li>Ray Serve: scalable model serving</li>
+        <li>Ray Data: distributed data processing</li>
+        <li>Anyscale — managed Ray platform</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Apache Spark & Data Engineering</h4>
+      <ul class="styled tight">
+        <li>Spark DataFrames and RDDs</li>
+        <li>PySpark for ML preprocessing at scale</li>
+        <li>Spark MLlib for distributed ML</li>
+        <li>Delta Lake — ACID transactions on data lakes</li>
+        <li>Apache Iceberg — open table format</li>
+        <li>Databricks — managed Spark + Delta</li>
+        <li>dbt — data transformation layer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 8 ─── -->
+<section id="specializations">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Specializations</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="spec-card">
+      <span class="level-badge level-beginner">NLP Engineer</span>
+      <div class="spec-title">Natural Language Processing</div>
+      <ul class="styled tight">
+        <li>Text preprocessing pipelines</li>
+        <li>Transformer fine-tuning (BERT, RoBERTa, DeBERTa)</li>
+        <li>NER, text classification, QA systems</li>
+        <li>Multilingual models (mBERT, XLM-R)</li>
+        <li>Tokenizer engineering and vocabulary</li>
+        <li>Semantic similarity and search</li>
+        <li>spaCy, HuggingFace Transformers, NLTK</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <span class="level-badge level-intermediate">CV Engineer</span>
+      <div class="spec-title">Computer Vision</div>
+      <ul class="styled tight">
+        <li>Image classification, detection, segmentation</li>
+        <li>Object detection: YOLO, Faster R-CNN, DETR</li>
+        <li>Instance & semantic segmentation: SAM, Mask R-CNN</li>
+        <li>Video understanding and optical flow</li>
+        <li>Medical imaging, satellite imagery</li>
+        <li>Generative: Diffusion models, ControlNet, LoRA for images</li>
+        <li>OpenCV, torchvision, Albumentations</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <span class="level-badge level-advanced">LLM Engineer</span>
+      <div class="spec-title">LLM / GenAI Engineering</div>
+      <ul class="styled tight">
+        <li>RAG systems at production scale</li>
+        <li>Fine-tuning and PEFT methods</li>
+        <li>Prompt engineering and evals</li>
+        <li>Agent and workflow orchestration</li>
+        <li>LLM API integration and cost optimization</li>
+        <li>Safety, alignment, guardrails engineering</li>
+        <li>LangChain, LangGraph, OpenAI SDK, Anthropic SDK</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <span class="level-badge level-expert">AI Researcher</span>
+      <div class="spec-title">Applied AI Research</div>
+      <ul class="styled tight">
+        <li>Deep reading and implementing papers</li>
+        <li>Novel architecture design</li>
+        <li>Ablation studies and hypothesis testing</li>
+        <li>Benchmarking and evaluation design</li>
+        <li>Writing and publishing research</li>
+        <li>Preprint + conference submissions (NeurIPS, ICML, ICLR)</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <span class="level-badge level-advanced">Infra Engineer</span>
+      <div class="spec-title">AI Infrastructure</div>
+      <ul class="styled tight">
+        <li>GPU cluster management</li>
+        <li>Distributed training at scale</li>
+        <li>Custom CUDA kernels (Triton)</li>
+        <li>Inference optimization pipeline</li>
+        <li>Platform engineering for ML teams</li>
+        <li>Cost optimization at scale</li>
+      </ul>
+    </div>
+    <div class="spec-card">
+      <span class="level-badge level-intermediate">Product Engineer</span>
+      <div class="spec-title">AI Product Engineering</div>
+      <ul class="styled tight">
+        <li>Full-stack AI application development</li>
+        <li>UX design for AI interactions</li>
+        <li>Streaming responses (SSE, WebSockets)</li>
+        <li>Multi-modal product features</li>
+        <li>AI product safety and moderation</li>
+        <li>Rate limiting, cost control, abuse prevention</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 9 ─── -->
+<section id="tools">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Tools AI Engineers Must Know</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Tools</th><th>When to Use</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ML Frameworks</td><td>PyTorch, JAX, TensorFlow, Keras</td><td>Model development, training, research</td></tr>
+      <tr><td>LLM Frameworks</td><td>LangChain, LangGraph, LlamaIndex, DSPy, Semantic Kernel</td><td>LLM app development, RAG, agents</td></tr>
+      <tr><td>LLM Serving</td><td>vLLM, TGI, Ollama, LM Studio, llama.cpp</td><td>Deploy and serve open-source LLMs</td></tr>
+      <tr><td>LLM APIs</td><td>OpenAI, Anthropic, Cohere, Google Gemini, Mistral</td><td>Integrate frontier models</td></tr>
+      <tr><td>Vector DBs</td><td>Pinecone, Weaviate, Qdrant, Chroma, pgvector, Milvus</td><td>Semantic search, RAG pipelines</td></tr>
+      <tr><td>Experiment Tracking</td><td>W&B, MLflow, Neptune, Comet</td><td>Track experiments, log metrics</td></tr>
+      <tr><td>Model Registry</td><td>MLflow Registry, W&B Registry, HF Hub, Vertex Model Registry</td><td>Version and manage models</td></tr>
+      <tr><td>Data Pipelines</td><td>Airflow, Prefect, Dagster, dbt, Spark, Kafka</td><td>Orchestrate data workflows</td></tr>
+      <tr><td>MLOps Platforms</td><td>SageMaker, Vertex AI, AzureML, Domino Data Lab</td><td>End-to-end ML platform</td></tr>
+      <tr><td>Inference Infra</td><td>Triton, TorchServe, BentoML, Seldon, KServe</td><td>Production model serving</td></tr>
+      <tr><td>LLM Monitoring</td><td>LangSmith, LangFuse, Helicone, Arize, Datadog</td><td>Monitor LLM apps in production</td></tr>
+      <tr><td>Training Infra</td><td>DeepSpeed, FSDP, Megatron-LM, Accelerate</td><td>Distributed training</td></tr>
+      <tr><td>Containers/Orchestration</td><td>Docker, Kubernetes, Helm, Kubeflow</td><td>Deploy and scale ML workloads</td></tr>
+      <tr><td>Cloud ML</td><td>AWS SageMaker, GCP Vertex AI, Azure ML</td><td>Managed ML infrastructure</td></tr>
+      <tr><td>Fine-tuning</td><td>Unsloth, Axolotl, LLaMA-Factory, PEFT</td><td>Fine-tune open-source LLMs</td></tr>
+      <tr><td>Evals</td><td>Evals (OpenAI), RAGAS, DeepEval, LangSmith Evals</td><td>Evaluate LLM quality</td></tr>
+      <tr><td>Feature Stores</td><td>Feast, Tecton, Hopsworks</td><td>Centralized ML feature management</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 10 ─── -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Real-World Projects</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="level-badge level-beginner">Beginner</span>
+      <h4>Project Ideas</h4>
+      <ul class="styled tight">
+        <li>Titanic / house price prediction with sklearn</li>
+        <li>Image classifier (CIFAR-10) with PyTorch CNN</li>
+        <li>Sentiment analysis with fine-tuned BERT</li>
+        <li>Spam classifier with logistic regression</li>
+        <li>EDA + visualization on Kaggle datasets</li>
+        <li>Movie recommendation system (collaborative filtering)</li>
+        <li>Chatbot with OpenAI API and a system prompt</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <h4>Project Ideas</h4>
+      <ul class="styled tight">
+        <li>RAG chatbot over your own documents (PDF ingestion → vector DB → LLM)</li>
+        <li>Fine-tune Llama 3 on custom dataset with QLoRA (Unsloth)</li>
+        <li>Real-time object detection app (YOLO + webcam)</li>
+        <li>End-to-end ML pipeline with MLflow, Airflow, FastAPI</li>
+        <li>Multi-class text classifier deployed on AWS Lambda</li>
+        <li>Semantic search engine with HuggingFace + Qdrant</li>
+        <li>Price prediction system with feature store (Feast)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-advanced">Advanced</span>
+      <h4>Project Ideas</h4>
+      <ul class="styled tight">
+        <li>AI coding agent (ReAct + tool use + code execution sandbox)</li>
+        <li>Multi-agent research assistant (CrewAI or LangGraph)</li>
+        <li>Custom LLM fine-tuning pipeline (data → SFT → DPO → eval)</li>
+        <li>Production RAG with hybrid search, reranker, eval pipeline</li>
+        <li>Distributed training setup on multi-GPU with DeepSpeed</li>
+        <li>Real-time ML monitoring dashboard with Evidently + Grafana</li>
+        <li>End-to-end text-to-image generation with ControlNet</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-expert">Production-Grade</span>
+      <h4>System Projects</h4>
+      <ul class="styled tight">
+        <li>AI SaaS product: LLM-powered product with auth, billing, rate limiting</li>
+        <li>LLM inference platform serving 100+ concurrent users with vLLM</li>
+        <li>Full MLOps platform: data versioning → training → CI/CD → monitoring</li>
+        <li>Multi-modal AI pipeline (image + text) with streaming responses</li>
+        <li>Enterprise RAG with RBAC, audit logging, compliance controls</li>
+        <li>Pre-training a small LLM (100M–1B params) from scratch with custom tokenizer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 11 ─── -->
+<section id="system-design">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2>AI System Design</h2>
+  </div>
+
+  <h3>RAG Architecture at Production Scale</h3>
+  <div class="card">
+    <ul class="styled">
+      <li><strong>Ingestion layer:</strong> Document loaders (Unstructured.io, DocAI) → chunking → embedding generation → vector DB upsert with metadata</li>
+      <li><strong>Query layer:</strong> Query rewriting → HyDE → hybrid retrieval (dense + sparse) → cross-encoder reranking → context assembly</li>
+      <li><strong>Generation layer:</strong> Prompt construction with retrieved context → LLM call → streaming output → citation generation</li>
+      <li><strong>Evaluation layer:</strong> RAGAS metrics (faithfulness, answer relevancy, context precision) → automated regression tests</li>
+      <li><strong>Observability:</strong> LangFuse traces per document retrieval and LLM call → latency dashboards → cost tracking</li>
+      <li><strong>Scaling:</strong> Async document ingestion queue (Celery/RQ) → separate ingestion and query services → replica sets for vector DB</li>
+    </ul>
+  </div>
+
+  <h3>LLM Agent Architecture</h3>
+  <div class="card">
+    <ul class="styled">
+      <li><strong>Tool registry:</strong> Define typed tools with JSON schemas — web search, code exec, file I/O, database queries, API calls</li>
+      <li><strong>Memory management:</strong> Short-term (conversation buffer) + long-term (vector DB memories + entity extraction)</li>
+      <li><strong>Planning:</strong> Task decomposition with a planner agent → subtask routing to specialized executor agents</li>
+      <li><strong>Execution environment:</strong> Sandboxed code execution (E2B, Docker containers) for code agents</li>
+      <li><strong>Guardrails:</strong> Input/output validators, policy enforcement layers, hallucination detectors (NeMo Guardrails)</li>
+      <li><strong>HITL:</strong> Interrupt + confirm patterns for high-stakes actions (send email, database writes, API calls with side effects)</li>
+    </ul>
+  </div>
+
+  <h3>AI SaaS Product Architecture</h3>
+  <div class="card">
+    <ul class="styled">
+      <li><strong>Frontend:</strong> React/Next.js, streaming SSE responses, optimistic UI, markdown rendering</li>
+      <li><strong>API Gateway:</strong> Rate limiting (token bucket), auth (JWT/OAuth), usage tracking per user/org</li>
+      <li><strong>LLM proxy layer:</strong> Provider fallbacks, cost routing (cheap model first → expensive on failure), semantic caching</li>
+      <li><strong>Data layer:</strong> PostgreSQL (users, billing), Redis (session, cache), vector DB (RAG), S3 (files, artifacts)</li>
+      <li><strong>Billing:</strong> Stripe integration, token-based metering, plan tiers, overage alerts</li>
+      <li><strong>Safety:</strong> Input moderation, output filtering, abuse detection, PII scrubbing</li>
+    </ul>
+  </div>
+
+  <h3>AI Inference Infrastructure</h3>
+  <div class="card">
+    <ul class="styled">
+      <li><strong>Model serving:</strong> vLLM or TGI cluster behind load balancer, autoscaling based on request queue depth</li>
+      <li><strong>Optimization stack:</strong> AWQ quantization → continuous batching → PagedAttention → tensor parallelism across GPUs</li>
+      <li><strong>Multi-model routing:</strong> LiteLLM proxy for unified API across OpenAI, Anthropic, local models</li>
+      <li><strong>Monitoring:</strong> GPU utilization, TTFT p50/p95/p99, tokens/sec throughput, queue depth, error rates</li>
+      <li><strong>Cost architecture:</strong> Spot instances for batch jobs, reserved for real-time, serverless (Modal, RunPod) for spiky loads</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 12 ─── -->
+<section id="industry">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <h2>Industry-Level Skills</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Level</th><th>Scope</th><th>Technical Depth</th><th>What They Own</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="level-badge level-beginner">Junior</span></td>
+        <td>Individual tasks, well-defined problems</td>
+        <td>Notebooks, API integration, basic fine-tuning</td>
+        <td>Features, experiments, bug fixes under guidance</td>
+      </tr>
+      <tr>
+        <td><span class="level-badge level-intermediate">Mid-Level</span></td>
+        <td>Projects, cross-functional work</td>
+        <td>Production pipelines, RAG systems, model evaluation</td>
+        <td>End-to-end features, moderate systems, team contributions</td>
+      </tr>
+      <tr>
+        <td><span class="level-badge level-advanced">Senior</span></td>
+        <td>Systems, team, technical strategy</td>
+        <td>Architecture decisions, infra design, performance at scale</td>
+        <td>Technical roadmap, mentoring, cross-team alignment</td>
+      </tr>
+      <tr>
+        <td><span class="level-badge level-expert">Staff/Principal</span></td>
+        <td>Org-level, multi-team, multi-year</td>
+        <td>Novel architectures, infra that unblocks entire org</td>
+        <td>Technical direction, standards, company-wide initiatives</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="level-badge level-beginner">Junior AI Engineer</span>
+      <ul class="styled tight">
+        <li>Comfortable with Python and basic ML libraries</li>
+        <li>Can fine-tune pre-trained models</li>
+        <li>Knows how to use LLM APIs and build basic RAG</li>
+        <li>Runs experiments and logs results</li>
+        <li>Needs mentorship on system design</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-intermediate">Mid-Level AI Engineer</span>
+      <ul class="styled tight">
+        <li>Designs and ships production AI systems end-to-end</li>
+        <li>Deep knowledge of one specialization</li>
+        <li>Can evaluate and improve model quality systematically</li>
+        <li>Understands MLOps, monitoring, CI/CD for ML</li>
+        <li>Mentors juniors effectively</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-advanced">Senior AI Engineer</span>
+      <ul class="styled tight">
+        <li>Designs AI architecture for complex, multi-component systems</li>
+        <li>Makes right build vs. buy decisions</li>
+        <li>Defines evaluation frameworks and quality bars</li>
+        <li>Influences org's AI strategy and tooling choices</li>
+        <li>Deep cross-domain knowledge (infra + modeling + product)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="level-badge level-expert">Staff / Principal</span>
+      <ul class="styled tight">
+        <li>Builds platforms that 10x other engineers' productivity</li>
+        <li>Identifies org-level technical risks and fixes them</li>
+        <li>Deep expertise in 2–3 areas + broad cross-functional knowledge</li>
+        <li>Shapes the company's long-term AI investment thesis</li>
+        <li>External thought leadership (papers, talks, open source)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 13 ─── -->
+<section id="timeline">
+  <div class="section-header">
+    <span class="section-num">13</span>
+    <h2>Learning Timeline</h2>
+  </div>
+
+  <h3>12-Month Intensive Path</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-month">Month 1–2 · Foundations</div>
+      <p>Linear algebra, probability, Python deep dive (NumPy, Pandas), Git, Docker. Build 2–3 data analysis projects. Complete Fast.ai Part 1 or Andrew Ng's ML Specialization.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 3–4 · Classical ML + Deep Learning</div>
+      <p>Scikit-learn, XGBoost, neural network basics with PyTorch. CNNs, RNNs, Transformers theory. Build an image classifier and a text classifier. Start Kaggle competitions.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 5–6 · LLMs & Generative AI</div>
+      <p>Deep-dive Transformer architecture. RAG systems. Fine-tune a model with QLoRA. Build a production-quality document chatbot. Prompt engineering. LangChain/LangGraph basics.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 7–8 · AI Engineering</div>
+      <p>FastAPI serving. MLflow for experiment tracking. Docker + Kubernetes basics. CI/CD pipeline for ML. Build an end-to-end pipeline with monitoring. Deploy first model to cloud.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 9–10 · Specialization</div>
+      <p>Pick your track: NLP / CV / LLM Eng / Infra. Go deep on one area. Build 1–2 advanced projects. Read 3–5 key papers in your specialization. Contribute to an OSS project.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 11–12 · Production Systems</div>
+      <p>Build a production-grade AI application or system. Full MLOps lifecycle. Performance optimization. Cost engineering. Write technical blog posts about your work. Interview prep.</p>
+    </div>
+  </div>
+
+  <h3>24-Month Mastery Path</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-month">Month 1–6 · Same as 12-month path</div>
+      <p>Foundations through LLMs. Slower pace, more depth at each stage. Spend more time on mathematics and system design fundamentals.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 7–9 · AI Engineering & MLOps</div>
+      <p>Full production AI engineering lifecycle. Feature stores, monitoring, model governance. Deep Kubernetes and cloud provider expertise.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 10–12 · AI Infrastructure</div>
+      <p>GPU programming fundamentals, distributed training, CUDA basics. Optimize a training loop with DeepSpeed or FSDP. Deploy vLLM for LLM serving.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 13–15 · Deep Specialization</div>
+      <p>Become expert-level in your chosen track. Implement 2–3 recent papers. Contribute to major OSS projects (HuggingFace, LangChain, etc.). Mentor others.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 16–18 · Research & Innovation</div>
+      <p>Read 50+ research papers. Design novel experiments. Run ablation studies. Write and publish a technical blog series. Consider submitting to a workshop.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Month 19–24 · Senior/Staff Level</div>
+      <p>Lead and architect complete AI systems. Build internal platforms. Give talks. Publish open-source tools. Develop a public reputation in your area. Target staff-level roles.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 14 ─── -->
+<section id="resources">
+  <div class="section-header">
+    <span class="section-num">14</span>
+    <h2>Best Resources</h2>
+  </div>
+
+  <h3>Courses</h3>
+  <div class="card-grid">
+    <div class="resource-card">
+      <div class="resource-title">Deep Learning Specialization — Andrew Ng (Coursera)</div>
+      <div class="resource-meta">LEVEL: BEGINNER→INTERMEDIATE · FOUNDATIONAL</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">The most-taken DL course ever. Covers all fundamentals clearly. Essential for anyone starting out.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Fast.ai Practical Deep Learning</div>
+      <div class="resource-meta">LEVEL: BEGINNER→ADVANCED · FREE</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Top-down, code-first approach. Excellent for practical intuition. Companion to the book.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Stanford CS231n — CNNs for Visual Recognition</div>
+      <div class="resource-meta">LEVEL: INTERMEDIATE · FREE (YouTube)</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">The gold standard for computer vision fundamentals. Assignments are exceptional.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Stanford CS224N — NLP with Deep Learning</div>
+      <div class="resource-meta">LEVEL: INTERMEDIATE · FREE (YouTube)</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Best NLP course. Covers Transformers, LLMs, modern NLP techniques deeply.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">LLM Bootcamp — Full Stack Deep Learning</div>
+      <div class="resource-meta">LEVEL: INTERMEDIATE · FREE</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Practical LLM engineering from FSDL team. Covers RAG, agents, evaluation, deployment.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">HuggingFace NLP Course</div>
+      <div class="resource-meta">LEVEL: INTERMEDIATE · FREE</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Official course on Transformers, tokenizers, fine-tuning with the HF ecosystem.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">DeepLearning.AI Short Courses</div>
+      <div class="resource-meta">LEVEL: ALL LEVELS · FREE/PAID</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Practical 1–2hr courses on RAG, agents, fine-tuning, evals. Constantly updated.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Made With ML — Goku Mohandas</div>
+      <div class="resource-meta">LEVEL: INTERMEDIATE→ADVANCED · FREE</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Best MLOps and production ML curriculum online. Extremely practical and well-structured.</p>
+    </div>
+  </div>
+
+  <h3>Essential Books</h3>
+  <div class="card-grid">
+    <div class="resource-card">
+      <div class="resource-title">Deep Learning — Goodfellow, Bengio, Courville</div>
+      <div class="resource-meta">BIBLE · THEORY DEPTH</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">The textbook for deep learning theory. Dense but comprehensive. Free online.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Hands-On ML — Aurélien Géron (O'Reilly)</div>
+      <div class="resource-meta">BEGINNER→INTERMEDIATE · PRACTICAL</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Best practical ML book. Covers sklearn, Keras, and PyTorch with real code.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Designing Machine Learning Systems — Chip Huyen</div>
+      <div class="resource-meta">INTERMEDIATE→ADVANCED · MLOps</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">The definitive guide to production ML systems. Essential reading for every engineer.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Natural Language Processing with Transformers — Lewis Tunstall</div>
+      <div class="resource-meta">INTERMEDIATE · NLP</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Best practical guide to Transformers and the HuggingFace ecosystem.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Building LLMs for Production — Bouchard & Peters</div>
+      <div class="resource-meta">ADVANCED · LLM Engineering</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">Covers fine-tuning, RAG, evaluation, and production deployment for LLMs.</p>
+    </div>
+    <div class="resource-card">
+      <div class="resource-title">Pattern Recognition and ML — Bishop</div>
+      <div class="resource-meta">ADVANCED · THEORY</div>
+      <p style="font-size:0.82rem; color: var(--text2); margin-top: 0.4rem;">The rigorous statistical ML textbook. Essential for understanding probabilistic models.</p>
+    </div>
+  </div>
+
+  <h3>Must-Read Research Papers</h3>
+  <div class="card">
+    <div class="card-grid-2">
+      <div>
+        <h4>Foundational</h4>
+        <ul class="styled tight">
+          <li>"Attention Is All You Need" — Vaswani et al. (2017)</li>
+          <li>"BERT: Pre-training Deep Bidirectional Transformers" (2018)</li>
+          <li>"Language Models are Few-Shot Learners" — GPT-3 (2020)</li>
+          <li>"Training Compute-Optimal LLMs" — Chinchilla (2022)</li>
+          <li>"LoRA: Low-Rank Adaptation of LLMs" (2021)</li>
+          <li>"Deep Residual Learning for Image Recognition" — ResNet (2015)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Modern & Applied</h4>
+        <ul class="styled tight">
+          <li>"Llama 2: Open Foundation and Fine-Tuned Chat" (2023)</li>
+          <li>"Retrieval-Augmented Generation for NLP" — RAG (2020)</li>
+          <li>"FlashAttention: Fast Memory-Efficient Attention" (2022)</li>
+          <li>"Mixtral of Experts" — Mistral (2024)</li>
+          <li>"Direct Preference Optimization" — DPO (2023)</li>
+          <li>"Constitutional AI: Harmlessness from AI Feedback" (2022)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key GitHub Repositories</h3>
+  <div class="pill-group">
+    <span class="pill pill-cyan">huggingface/transformers</span>
+    <span class="pill pill-cyan">vllm-project/vllm</span>
+    <span class="pill pill-cyan">langchain-ai/langchain</span>
+    <span class="pill pill-cyan">langchain-ai/langgraph</span>
+    <span class="pill pill-purple">run-llama/llama_index</span>
+    <span class="pill pill-purple">microsoft/DeepSpeed</span>
+    <span class="pill pill-purple">unslothai/unsloth</span>
+    <span class="pill pill-purple">ggerganov/llama.cpp</span>
+    <span class="pill pill-amber">microsoft/autogen</span>
+    <span class="pill pill-amber">openai/evals</span>
+    <span class="pill pill-amber">mlflow/mlflow</span>
+    <span class="pill pill-amber">wandb/wandb</span>
+    <span class="pill pill-green">chroma-core/chroma</span>
+    <span class="pill pill-green">qdrant/qdrant</span>
+    <span class="pill pill-green">feast-dev/feast</span>
+    <span class="pill pill-rose">openai/triton</span>
+    <span class="pill pill-rose">Lightning-AI/lightning</span>
+    <span class="pill pill-rose">ray-project/ray</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SECTION 15 ─── -->
+<section id="future">
+  <div class="section-header">
+    <span class="section-num">15</span>
+    <h2>The Future of AI Engineering</h2>
+  </div>
+
+  <div class="callout purple">
+    The field is moving faster than any single roadmap can capture. The engineers who will thrive are those who deeply understand first principles, can rapidly absorb new papers and tools, and who build with production-quality thinking from day one.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Autonomous AI Systems</h4>
+      <div class="accent-bar bar-cyan"></div>
+      <ul class="styled tight">
+        <li>Long-horizon task execution with minimal human supervision</li>
+        <li>Self-healing pipelines that detect and fix their own errors</li>
+        <li>AI engineers will design <em>systems of agents</em>, not individual prompts</li>
+        <li>Key tools: LangGraph, AutoGen, OpenAI Assistants, computer use APIs</li>
+        <li>Critical skill: agent evaluation and reliability engineering</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Multimodal Models</h4>
+      <div class="accent-bar bar-purple"></div>
+      <ul class="styled tight">
+        <li>GPT-4o, Gemini 1.5, Claude 3 set the standard for text+image+audio+video</li>
+        <li>Native multi-modal training (not just late fusion)</li>
+        <li>Video understanding at production scale</li>
+        <li>Real-time audio/speech AI (whisper, voice mode)</li>
+        <li>Engineers need cross-modal evaluation frameworks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Test-Time Compute Scaling</h4>
+      <div class="accent-bar bar-amber"></div>
+      <ul class="styled tight">
+        <li>o1/o3/DeepSeek-R1 "thinking" models — scaling inference, not just training</li>
+        <li>Chain-of-thought as first-class inference strategy</li>
+        <li>New latency/quality tradeoffs in product design</li>
+        <li>Reasoning trace engineering and verification</li>
+        <li>Process reward models (PRMs) for step-by-step verification</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Self-Improving AI Systems</h4>
+      <div class="accent-bar bar-green"></div>
+      <ul class="styled tight">
+        <li>Synthetic data generation for fine-tuning loops</li>
+        <li>RLHF/RLAIF pipelines running continuously</li>
+        <li>AI-generated training data improving model quality</li>
+        <li>Automated eval generation from model outputs</li>
+        <li>Test-time adaptation and continual learning</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>AI-Accelerated Development</h4>
+      <div class="accent-bar bar-rose"></div>
+      <ul class="styled tight">
+        <li>AI coding agents (Claude Code, Devin, Cursor) writing production code</li>
+        <li>Automated experiment design and hyperparameter search</li>
+        <li>Neural architecture search (NAS) revival with LLMs</li>
+        <li>AI-generated evals and test cases</li>
+        <li>Shift: AI engineers become system architects, not code writers</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Edge & On-Device AI</h4>
+      <div class="accent-bar bar-cyan"></div>
+      <ul class="styled tight">
+        <li>Small Language Models (SLMs): Phi-3, Gemma, Qwen2.5</li>
+        <li>WebLLM, WebGPU for browser-native inference</li>
+        <li>Apple Intelligence, Android AI — on-device LLMs</li>
+        <li>Quantization and pruning research exploding</li>
+        <li>Privacy-preserving AI through local inference</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 2rem;">
+    <strong>Final Advice:</strong> The AI field rewards builders over readers. For every paper you read, build something. For every tool you learn, ship a project. The gap between knowing and doing is where most engineers stall. The engineers at the frontier are obsessively curious, build constantly, and treat their knowledge as a living document — not a finished product.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>AI ENGINEER ROADMAP · COMPREHENSIVE EDITION · BEGINNER → STAFF LEVEL</p>
+  <p style="margin-top:0.5rem; color: var(--text3);">Built with the experience of engineers from OpenAI · DeepMind · Anthropic · Google AI</p>
+</footer>
+
+</body>
+</html>
